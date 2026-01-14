@@ -1,0 +1,112 @@
+:root {
+  --primary: #007bff;
+  --secondary: #ff6f00;
+  --dark: #333;
+}
+
+/* Sidebar flotante y centrado */
+.sidebar {
+  position: fixed;
+  top: 50%;
+  left: 30px;
+  transform: translateY(-50%);
+  width: 70px;
+  background: white;
+  padding: 1rem 0;
+  border-radius: 15px;
+
+  /* borde con gradiente azul-naranja */
+  border: 3px solid transparent;
+  background-clip: padding-box, border-box;
+  background-origin: padding-box, border-box;
+  background-image:
+    linear-gradient(white, white),
+    linear-gradient(45deg, var(--primary), var(--secondary));
+
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+  transition: width 0.3s ease;
+  overflow: hidden;
+}
+
+.sidebar:hover {
+  width: 230px;
+}
+
+/* listas */
+.menu-list,
+.bottom-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.bottom-list {
+  margin-top: 2rem;
+  border-top: 1px solid #e5e5e5;
+  padding-top: 1.2rem;
+}
+
+/* item */
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  cursor: pointer;
+  color: var(--dark);
+  transition: all 0.3s ease;
+}
+
+.menu-item:hover {
+  color: var(--primary);
+}
+
+.menu-item:hover .icon {
+  color: var(--secondary); 
+}
+
+.icon {
+  min-width: 22px;
+  height: 22px;
+}
+
+/* texto oculto hasta que el sidebar se abra */
+.label {
+  font-size: 0.95rem;
+  font-weight: 500;
+  opacity: 0;
+  white-space: nowrap;
+  transform: translateX(-10px);
+  transition: all 0.3s ease;
+}
+
+.sidebar:hover .label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* === LAYOUT PRINCIPAL === */
+.admin-container {
+  display: flex;
+  height: 100vh;
+  background-color: #f5f7fa;
+}
+
+.sidebar {
+  z-index: 100;
+}
+
+.admin-content {
+  flex: 1;
+  margin-left: 70px; 
+  transition: margin-left 0.3s ease;
+  background-color: #f8f9fa;
+  padding: 2rem;
+  overflow-y: auto;
+}
+
+.dashboard,
+.pqrs-container {
+  min-height: calc(100vh - 60px);
+}
+

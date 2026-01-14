@@ -1,0 +1,63 @@
+/* src/components/styles/login/secure.css */
+
+:root {
+  --primary: #007bff;
+  --secondary: #ff6f00;
+  --dark: #222;
+}
+
+.secure-info {
+  flex: 1;
+  padding: 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #2c3f4e;
+}
+
+/* Tarjeta derecha */
+.secure-card {
+  background: white;
+  padding: 2rem;
+  border-radius: 15px;
+  max-width: 400px;
+  width: 100%;
+
+  /* Borde curvo gradiente */
+  border: 4px solid transparent;
+  background-clip: padding-box, border-box;
+  background-origin: padding-box, border-box;
+  background-image:
+    linear-gradient(white, white),
+    linear-gradient(45deg, var(--primary), var(--secondary));
+
+  box-shadow: 0 0 60px rgba(0,0,0,0.08);
+}
+
+.secure-icon {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.secure-card h3 {
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.secure-card p {
+  margin-bottom: 1rem;
+  color: #444;
+}
+
+.secure-card ul {
+  padding-left: 1rem;
+}
+
+.secure-card li {
+  margin-bottom: 0.6rem;
+  color: #555;
+}

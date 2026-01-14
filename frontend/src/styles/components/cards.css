@@ -1,0 +1,103 @@
+.common-card {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow-light);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background: linear-gradient(45deg, var(--primary), var(--secondary));
+  padding: 2px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.common-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.common-card > .card-inner {
+  background: var(--card-bg);
+  border-radius: 8px;
+  height: 100%;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.info-card,
+.how-it-works-card {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-light);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  padding: 2px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.info-card:hover,
+.how-it-works-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px rgba(0, 123, 255, 0.2);
+}
+
+.info-card > .card-inner,
+.how-it-works-card > .card-inner {
+  background: var(--card-bg);
+  border-radius: 10px;
+  height: 100%;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex: 1;
+}
+
+.info-card .card-title {
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  min-height: 3rem;
+}
+
+.info-card .card-text,
+.how-it-works-card p {
+  line-height: 1.6;
+  color: #666;
+  flex: 1;
+}
+
+.how-it-works-card .icon-wrapper {
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f8f9fa;
+  border: 2px solid var(--primary); 
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.how-it-works-card:hover .icon-wrapper {
+  transform: scale(1.1);
+  border-color: var(--secondary);
+  box-shadow: 0 6px 12px rgba(0, 123, 255, 0.15);
+}
+
+.how-it-works-card h4 {
+  min-height: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

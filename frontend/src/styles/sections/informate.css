@@ -1,0 +1,30 @@
+.section-informate {
+  background: var(--section-bg-2);
+  padding: 3rem 1rem;
+  backdrop-filter: blur(10px);
+}
+
+.section-informate h2,
+.section-informate p {
+  text-align: left;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 0;
+}
+
+.section-informate p {
+  color: #080808;
+  max-width: 800px;
+  margin-bottom: 2rem;
+  font-size: 1.1rem;
+}
+
+.section-informate .row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.section-informate .col-md-4 {
+  display: flex;
+  margin-bottom: 1.5rem;
+}

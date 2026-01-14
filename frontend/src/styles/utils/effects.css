@@ -1,0 +1,76 @@
+/* Gradiente difuminado para títulos */
+.gradient-title {
+  background: linear-gradient(90deg, #007bff, #ff6f00, #ff0080, #007bff);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientBG 6s ease infinite;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+h2 {
+  background: linear-gradient(90deg, #007bff, #ff6f00, #ff0080, #007bff);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientBG 6s ease infinite;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin-bottom: 1rem;
+}
+
+h4 {
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientBG 4s ease infinite;
+  font-weight: 600;
+}
+
+.section-informate h2,
+.section-how-it-works h2,
+.section-inquiry h2 {
+  background: linear-gradient(90deg, #007bff, #ff6f00, #ff0080, #007bff);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientBG 6s ease infinite;
+  font-weight: 700;
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.how-it-works-card h4 {
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientBG 4s ease infinite;
+  font-weight: 600;
+}
+
+.fade-in-section {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-in-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.carousel-caption {
+  background: rgba(0, 0, 0, 0.6);
+  padding: 20px;
+  border-radius: 10px;
+  text-align: left;
+}

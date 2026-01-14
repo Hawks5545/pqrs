@@ -1,0 +1,312 @@
+/* src/styles/admin/gestionpqrs/new-pqrs.css */
+
+/* Animación de entrada */
+@keyframes pqrsSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===================== */
+/* Overlay */
+/* ===================== */
+.pqrs-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.pqrs-modal-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ===================== */
+/* Contenido del modal */
+/* ===================== */
+.pqrs-modal-content {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  width: 800px;
+  max-width: 95%;
+  max-height: 90vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(-50px);
+  opacity: 0;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+  overflow-x: hidden !important;
+  border: 1px solid #ddd;
+}
+
+.pqrs-modal-content.open {
+  transform: translateY(0);
+  opacity: 1;
+  animation: pqrsSlideDown 0.4s ease forwards;
+}
+
+/* ===================== */
+/* Header */
+/* ===================== */
+.pqrs-modal-header {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f8f9fa;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+}
+
+.pqrs-modal-header h2 {
+  font-size: 1.2rem;
+  color: var(--dark);
+  margin: 0;
+}
+
+.pqrs-close-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #666;
+  font-size: 1.2rem;
+  transition: color 0.3s ease;
+  display: none !important;
+}
+
+.pqrs-close-btn:hover {
+  color: #333;
+}
+
+/* ===================== */
+/* Formulario */
+/* ===================== */
+.pqrs-form-section {
+  padding: 1.5rem;
+  border-bottom: 1px solid #eee;
+}
+
+.pqrs-form-section:last-child {
+  border-bottom: none;
+}
+
+.pqrs-form-section h3 {
+  font-size: 1rem;
+  color: var(--dark);
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.pqrs-form-row {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.pqrs-form-group {
+  flex: 1;
+}
+
+.pqrs-form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--dark);
+}
+
+.pqrs-form-input,
+.pqrs-form-select,
+.pqrs-form-textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+.pqrs-form-input:focus,
+.pqrs-form-select:focus,
+.pqrs-form-textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.1);
+}
+
+.pqrs-form-textarea {
+  resize: vertical;
+}
+
+/* ===================== */
+/* Opciones de prioridad */
+/* ===================== */
+.pqrs-priority-options {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.pqrs-priority-options label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--dark);
+  cursor: pointer;
+}
+
+.pqrs-priority-options input[type="radio"] {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #ddd;
+  border-radius: 50%;
+  background: white;
+  cursor: pointer;
+  position: relative;
+}
+
+.pqrs-priority-options input[type="radio"]:checked {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.pqrs-priority-options input[type="radio"]:checked::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 6px;
+  height: 6px;
+  background: white;
+  border-radius: 50%;
+}
+
+/* ===================== */
+/* Subida de archivos */
+/* ===================== */
+.pqrs-file-upload {
+  border: 2px dashed #ddd;
+  border-radius: 5px;
+  padding: 1rem;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+  transition: border-color 0.3s ease;
+}
+
+.pqrs-file-upload:hover {
+  border-color: var(--primary);
+}
+
+.pqrs-file-input {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.pqrs-file-placeholder {
+  font-size: 0.9rem;
+  color: #666;
+  pointer-events: none;
+}
+
+/* ===================== */
+/* Footer */
+/* ===================== */
+.pqrs-modal-footer {
+  padding: 1.5rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  border-top: 1px solid #eee;
+  background: #f8f9fa;
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+
+.pqrs-btn-cancel {
+  background: #6c757d;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.pqrs-btn-cancel:hover {
+  background: #5a6268;
+}
+
+/* ✅ Botón "Crear PQRS" con efecto neón */
+.pqrs-btn-create {
+  background: linear-gradient(45deg, var(--primary), var(--secondary));
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 0.45rem 0.9rem;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.pqrs-btn-create::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+.pqrs-btn-create:hover {
+  background: linear-gradient(45deg, var(--secondary), var(--primary));
+  background-size: 200% 200%;
+  animation: pqrsGradientBG 2s ease infinite;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255, 111, 0, 0.4);
+}
+
+.pqrs-btn-create:hover::before {
+  left: 100%;
+}
+
+.pqrs-btn-create:active {
+  transform: translateY(0);
+}
+
+/* Animación específica para el modal */
+@keyframes pqrsGradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}

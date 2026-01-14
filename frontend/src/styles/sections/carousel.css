@@ -1,0 +1,49 @@
+/* src/styles/sections/carousel.css */
+
+/* CONTIENE la imagen dentro del carrusel */
+.carousel-item {
+  overflow: hidden; /* muy importante para ocultar el exceso */
+}
+
+/* IMAGEN DEL CARRUSEL */
+.carousel-item img {
+  height: 500px !important;
+  object-fit: contain;
+  max-height: 60vh;
+
+  /* NUEVO → expandir y centrar correctamente */
+  width: 130%;
+  object-position: center center; /* centra la imagen sin desplazarla */
+  margin: 0 auto;                /* elimina el corrimiento */
+
+  background-color: #2c3f4e;
+  display: block;                /* importante para que margin funcione */
+}
+
+/* CONTROLES */
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  background-color: var(--secondary);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  background-size: 60%;
+  padding: 10px;
+}
+
+.carousel-control-next-icon {
+  background-color: var(--primary);
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+  filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.4));
+}
+
+/* TEXTO */
+.carousel-caption {
+  background: rgba(0, 0, 0, 0.6);
+  padding: 20px;
+  border-radius: 10px;
+  text-align: left;
+}

@@ -1,0 +1,356 @@
+/* src/styles/admin/estado/new-estado.css */
+
+/* Animación de entrada */
+@keyframes estadoSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Overlay (fondo oscurecido) */
+.new-estado-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.new-estado-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Contenido del modal */
+.new-estado-content {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  width: 600px;
+  max-width: 95%;
+  max-height: 90vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(-50px);
+  opacity: 0;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+  border: 1px solid #ddd;
+}
+
+.new-estado-content.open {
+  transform: translateY(0);
+  opacity: 1;
+  animation: estadoSlideDown 0.4s ease forwards;
+}
+
+/* Header del modal */
+.new-estado-header {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f8f9fa;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+}
+
+.new-estado-header h2 {
+  font-size: 1.2rem;
+  color: var(--dark);
+  margin: 0;
+}
+
+.new-estado-close-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #666;
+  font-size: 1.2rem;
+  transition: color 0.3s ease;
+}
+
+.new-estado-close-btn:hover {
+  color: #333;
+}
+
+/* Alerta */
+.new-estado-alert {
+  background: #fff3cd;
+  color: #856404;
+  padding: 0.5rem 1rem;
+  border: 1px solid #ffeaa7;
+  border-radius: 5px;
+  margin: 0.5rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.new-estado-alert i {
+  font-size: 1.2rem;
+}
+
+/* Formulario */
+.new-estado-form-section {
+  padding: 1.5rem;
+  border-bottom: 1px solid #eee;
+}
+
+.new-estado-form-section:last-child {
+  border-bottom: none;
+}
+
+.new-estado-form-section h3 {
+  font-size: 1rem;
+  color: var(--dark);
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.new-estado-form-row {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.new-estado-form-group {
+  flex: 1;
+}
+
+.new-estado-form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--dark);
+}
+
+.new-estado-form-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+.new-estado-form-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.1);
+}
+
+/* Tipo de estado */
+.new-estado-type-options {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Estado normal */
+.new-estado-type-btn {
+  padding: 0.5rem 1rem;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  background: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+  color: var(--dark);
+}
+
+.new-estado-type-btn:hover {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+.new-estado-type-note {
+  font-size: 0.85rem;
+  color: #666;
+  margin-top: 0.5rem;
+  font-style: italic;
+}
+
+/* Justificación */
+.new-estado-justification-options {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.new-estado-justification-options label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--dark);
+  cursor: pointer;
+}
+
+.new-estado-justification-options input[type="radio"] {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #ddd;
+  border-radius: 50%;
+  background: white;
+  cursor: pointer;
+  position: relative;
+}
+
+.new-estado-justification-options input[type="radio"]:checked {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.new-estado-justification-options input[type="radio"]:checked::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 6px;
+  height: 6px;
+  background: white;
+  border-radius: 50%;
+}
+
+.new-estado-justification-note {
+  font-size: 0.85rem;
+  color: #666;
+  margin-top: 0.5rem;
+  font-style: italic;
+}
+
+/* Footer del modal */
+.new-estado-footer {
+  padding: 1.5rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  border-top: 1px solid #eee;
+  background: #f8f9fa;
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+
+.new-estado-btn-cancel {
+  background: #6c757d;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.new-estado-btn-cancel:hover {
+  background: #5a6268;
+}
+
+.new-estado-btn-create {
+  background: linear-gradient(45deg, var(--primary), var(--secondary));
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.new-estado-btn-create:hover {
+  opacity: 0.9;
+}
+
+/* ================================
+   BOTÓN ANIMADO (ENCAPSULADO)
+   ================================ */
+
+.new-estado-content .new-estado-btn-create.new-estado-btn-animated {
+  /* copia del estilo + mayor especificidad */
+  background: linear-gradient(45deg, var(--primary), var(--secondary));
+  color: white;
+  border: none;
+  padding: 0.6rem 1.1rem;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,123,255,0.25);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, opacity 0.2s ease;
+}
+
+/* brillo deslizante: ::before */
+.new-estado-content .new-estado-btn-create.new-estado-btn-animated::before {
+  content: "";
+  position: absolute;
+  top: -10%;
+  left: -120%;
+  width: 60%;
+  height: 120%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.45s ease;
+  pointer-events: none;
+}
+
+/* hover */
+.new-estado-content .new-estado-btn-create.new-estado-btn-animated:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 10px 30px rgba(0,123,255,0.18);
+  opacity: 0.98;
+}
+
+.new-estado-content .new-estado-btn-create.new-estado-btn-animated:hover::before {
+  left: 120%;
+}
+
+/* ripple con ::after (mejor compatibilidad) */
+.new-estado-content .new-estado-btn-create.new-estado-btn-animated::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  background: rgba(255,255,255,0.35);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.new-estado-content .new-estado-btn-create.new-estado-btn-animated:active::after {
+  animation: newEstadoRippleStrong 0.6s ease-out forwards;
+}
+
+@keyframes newEstadoRippleStrong {
+  0% { transform: translate(-50%, -50%) scale(0); opacity: 0.9; }
+  50% { transform: translate(-50%, -50%) scale(8); opacity: 0.5; }
+  100% { transform: translate(-50%, -50%) scale(18); opacity: 0; }
+}
+
+/* fallback: si hay una regla que fuerza background/opacity, reforzamos solo color y bg */
+.new-estado-content .new-estado-btn-create.new-estado-btn-animated[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

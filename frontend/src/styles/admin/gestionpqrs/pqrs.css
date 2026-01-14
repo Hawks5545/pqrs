@@ -1,0 +1,359 @@
+/* src/styles/admin/gestionpqrs/pqrs.css */
+/* ================================
+   GESTIÓN DE PQRS — CONTENEDOR
+================================ */
+.pqrs-container {
+  padding: 2rem;
+  background: #f8f9fa;
+  min-height: calc(100vh - 60px);
+}
+
+/* ================================
+   HEADER
+================================ */
+.pqrs-header {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 0.8rem;
+}
+
+.pqrs-header h1 {
+  font-size: 1.5rem;
+  color: var(--dark);
+  margin: 0;
+}
+
+/* ================================
+   ACCIONES SUPERIORES
+================================ */
+.pqrs-actions {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas: "nuevo tabs search";
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.action-row-1 { grid-area: nuevo; }
+.action-row-2 { grid-area: tabs; }
+.action-row-3 {
+  grid-area: search;
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+}
+
+/* ================================
+   BOTONES — ANIMACIÓN NEON
+   (Aplicada SOLO dentro de Gestión PQRS)
+================================ */
+.pqrs-container .neon-btn {
+  background: linear-gradient(45deg, var(--primary), var(--secondary));
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 0.45rem 0.9rem;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.pqrs-container .neon-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.3), transparent);
+  transition: left 0.5s ease;
+}
+
+.pqrs-container .neon-btn:hover {
+  background: linear-gradient(45deg, var(--secondary), var(--primary));
+  background-size: 200% 200%;
+  animation: gradientBG 2s ease infinite;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255, 111, 0, .4);
+}
+
+.pqrs-container .neon-btn:hover::before {
+  left: 100%;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ================================
+   TABS
+================================ */
+/* ================================
+   TABS — Encapsulados para PQRS
+================================ */
+.pqrs-container .status-tabs {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+
+.pqrs-container .status-tab {
+  padding: 0.45rem 0.8rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: white;
+  cursor: pointer;
+  transition: 0.3s ease;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  min-width: 80px;
+  text-align: center;
+  color: var(--dark);
+}
+
+/* SOLO cambia en hover */
+.pqrs-container .status-tab:hover {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+/* ACTIVE no cambia color */
+.pqrs-container .status-tab.active {
+  background: white !important;
+  color: var(--dark) !important;
+  border-color: #ddd !important;
+  font-weight: 600;
+}
+
+
+/* ================================
+   BUSCADOR — (Restaurado y Corregido)
+================================ */
+.pqrs-container .search-box {
+  display: flex;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  overflow: hidden;
+  width: 350px; /* 🔥 más grande */
+  max-width: 100%;
+}
+
+.pqrs-container .search-input {
+  padding: 0.45rem 0.8rem;
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 1rem; /* 🔥 más grande */
+}
+
+.pqrs-container .search-btn {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 0.45rem 0.8rem;
+  cursor: pointer;
+}
+
+/* ================================
+   CONTENIDO
+================================ */
+.pqrs-content {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+/* ================================
+   TABLA 
+================================ */
+.pqrs-table-container {
+  flex: 1;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(0,0,0,.05);
+  overflow: auto;
+  min-width: 300px;
+}
+
+.pqrs-table {
+  width: 100%;
+  min-width: 900px;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  border: 1px solid #dee2e6;
+}
+
+.pqrs-table th,
+.pqrs-table td {
+  padding: 0.55rem 0.8rem;
+  text-align: left;
+  border: 1px solid #dee2e6;
+  font-size: 0.85rem;
+}
+
+.pqrs-table th {
+  background: #f0f2f5;
+  font-weight: 600;
+  color: var(--dark);
+}
+
+.pqrs-table tr:hover {
+  background: #f8f9fa;
+}
+
+/* Alinear columna “Acciones” */
+.pqrs-table td:last-child,
+.pqrs-table th:last-child {
+  text-align: right;
+  padding-right: 1.5rem;
+}
+
+/* ================================
+   BADGES — Colores Originales
+================================ */
+.status-badge,
+.priority-badge {
+  padding: 0.3rem 0.6rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.status-badge.pendiente  { background: #fff4cc; color: #a67c00; }
+.status-badge.en-proceso { background: #e3f2fd; color: #0b63c5; }
+.status-badge.resuelto   { background: #d4f8d4; color: #2f7d32; }
+.status-badge.cancelado  { background: #ffe6e6; color: #bb2a2a; }
+.status-badge.vencido    { background: #ffcccc; color: #a00000; }
+
+.priority-badge.alta  { background: #ffd6d6; color: #c62828; }
+.priority-badge.media { background: #fff4cc; color: #a67c00; }
+.priority-badge.baja  { background: #e6f7ff; color: #0277bd; }
+
+/* ================================
+   RESUMEN
+================================ */
+.pqrs-summary {
+  width: 300px;
+  min-width: 250px;
+  background: white;
+  border-radius: 14px;
+  padding: 1.6rem;
+  box-shadow: 0 4px 18px rgba(0,0,0,.08);
+  border: 1px solid #f0f0f0;
+  flex-shrink: 0;
+  flex-grow: 0;
+}
+
+/* ================================
+   PAGINACIÓN — Diseño Original Restaurado
+================================ */
+.pqrs-footer {
+  position: sticky;
+  bottom: 0;
+  background: white;
+  padding: 0.6rem 1rem;
+  border-radius: 12px;
+  width: fit-content;
+  margin-top: 1rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,.20);
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  color: #333; /* 🔥 Texto visible */
+}
+
+.pagination-controls {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.pagination-btn {
+  padding: 0.35rem 0.7rem;
+  border: 1px solid #dad9d9;
+  border-radius: 6px;
+  background: white;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: 0.2s ease;
+  color: #333; /* 🔥 Letras visibles */
+}
+
+.pagination-btn:hover {
+  background: var(--primary);
+  color: white;
+}
+
+.pagination-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ================================
+   RESPONSIVE PQRS
+================================ */
+@media (max-width: 1100px) {
+  .pqrs-actions {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "nuevo tabs"
+      "search search";
+    justify-items: center;
+  }
+
+  .search-box {
+    width: 90%;
+    max-width: 420px;
+  }
+
+  .pqrs-summary {
+    width: 100%;
+    min-width: 100%;
+  }
+}
+
+@media (max-width: 700px) {
+  .pqrs-actions {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "nuevo"
+      "tabs"
+      "search";
+  }
+
+  .status-tabs {
+    justify-content: center;
+    flex-direction: column;
+  }
+
+  .search-box {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .pqrs-content {
+    flex-direction: column;
+  }
+
+  .pqrs-footer {
+    left: 0;
+    right: 0;
+    bottom: 10px;
+    justify-content: center;
+  }
+}
+

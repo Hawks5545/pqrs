@@ -1,0 +1,50 @@
+/* Tablets grandes */
+@media (max-width: 1200px) {
+  .inquiry-container { max-width: 70%; }
+  .section-informate h2,
+  .section-how-it-works h2,
+  .section-inquiry h2 { font-size: 2.3rem; }
+}
+
+/* Tablets */
+@media (max-width: 992px) {
+  .section-informate h2,
+  .section-how-it-works h2,
+  .section-inquiry h2 { font-size: 2rem; }
+  .inquiry-container { max-width: 80%; }
+  .info-card, .how-it-works-card { margin-bottom: 1.5rem; }
+  .section-informate .col-md-4,
+  .section-how-it-works .col-md-4 { min-height: 280px; }
+}
+
+/* Móviles landscape y tablets pequeñas */
+@media (max-width: 768px) {
+  .App-main { padding-top: 70px; }
+  .inquiry-container { max-width: 90%; }
+  .container-inner { padding: 1.5rem; }
+  .carousel-item img { height: 250px !important; }
+  .section-informate, .section-how-it-works, .section-inquiry { padding: 2rem 1rem; }
+  .section-informate h2 { text-align: center; }
+  .section-informate p { text-align: center; }
+  .section-how-it-works h2, .section-inquiry h2 { font-size: 1.8rem; }
+  h2 { font-size: 1.75rem; }
+  .navbar-dark .navbar-nav .nav-link { padding: 0.4rem 0.8rem; font-size: 0.9rem; }
+  .btn-register { padding: 0.65rem 1.5rem; font-size: 0.95rem; width: 100%; max-width: 250px; }
+  .inquiry-image { max-width: 250px; height: 180px; margin: 1rem auto; }
+  .info-card, .how-it-works-card { min-height: 250px; }
+}
+
+/* Móviles pequeños */
+@media (max-width: 576px) {
+  .section-informate h2,
+  .section-how-it-works h2,
+  .section-inquiry h2 { font-size: 1.5rem; }
+  .carousel-item img { height: 200px !important; }
+  .info-card > .card-inner,
+  .how-it-works-card > .card-inner { padding: 1.2rem; }
+  .info-card .card-title,
+  .how-it-works-card h4 { font-size: 1.1rem; min-height: 2.5rem; }
+  .btn-register { padding: 0.5rem 1.2rem; font-size: 0.9rem; }
+  .inquiry-container { max-width: 95%; }
+  .info-card, .how-it-works-card { min-height: 230px; }
+}

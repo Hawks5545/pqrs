@@ -1,0 +1,226 @@
+/* src/components/styles/login/register.css */
+
+:root {
+  --primary: #007bff;
+  --secondary: #ff6f00;
+  --dark: #222;
+}
+
+.register-container {
+  display: flex;
+  height: 100vh;
+  background: #eef2f7;
+}
+
+/* === COLUMNA IZQUIERDA: REGISTRO SEGURO === */
+.secure-info {
+  flex: 1;
+  padding: 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #2c3f4e; /* Fondo oscuro */
+}
+
+.secure-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 2rem;
+  background: white;
+  border-radius: 15px;
+
+  /* Borde gradiente curvo */
+  border: 4px solid transparent;
+  background-clip: padding-box, border-box;
+  background-origin: padding-box, border-box;
+  background-image:
+    linear-gradient(white, white),
+    linear-gradient(45deg, var(--primary), var(--secondary));
+
+  box-shadow: 0 0 40px rgba(0,0,0,0.08);
+}
+
+.secure-card .inner {
+  color: #333;
+}
+
+.secure-icon {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.secure-card h3 {
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+  color: var(--dark);
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.secure-card p {
+  margin-bottom: 1rem;
+  color: #444;
+}
+
+.secure-card ul {
+  padding-left: 1rem;
+}
+
+.secure-card li {
+  margin-bottom: 0.6rem;
+  color: #555;
+}
+
+/* === COLUMNA DERECHA: FORMULARIO === */
+.register-form {
+  flex: 1.5;
+  padding: 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f0f4fa;
+}
+
+.register-card {
+  width: 100%;
+  max-width: 500px; /* ✅ Aumentado de 400px a 500px */
+  padding: 2rem;
+  background: white;
+  border-radius: 15px;
+
+  /* Borde gradiente curvo */
+  border: 4px solid transparent;
+  background-clip: padding-box, border-box;
+  background-origin: padding-box, border-box;
+  background-image:
+    linear-gradient(white, white),
+    linear-gradient(45deg, var(--primary), var(--secondary));
+
+  box-shadow: 0 0 40px rgba(0,0,0,0.08);
+}
+
+.register-card h2 {
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+  color: var(--dark);
+  text-align: center;
+}
+
+/* Fila de campos */
+.form-row {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.input-group {
+  flex: 1;
+}
+
+.input-group.full-width {
+  flex: 100%;
+}
+
+.input-field {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+  min-height: 50px;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.1);
+}
+
+/* Botón de registro */
+.register-btn {
+  width: 100%;
+  padding: 0.75rem;
+  background: linear-gradient(45deg, var(--primary), var(--secondary));
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.register-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+.register-btn:hover {
+  background: linear-gradient(45deg, var(--secondary), var(--primary));
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255, 111, 0, 0.4);
+}
+
+.register-btn:hover::before {
+  left: 100%;
+}
+
+.register-btn:active {
+  transform: translateY(0);
+}
+
+/* Enlaces */
+.login-link,
+.back-to-home {
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.login-link a {
+  color: var(--secondary);
+  text-decoration: underline;
+}
+
+.back-to-home a {
+  font-weight: bold;
+  color: var(--primary);
+}
+
+/* Checkbox términos */
+.terms-checkbox {
+  margin-bottom: 1rem;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.terms-checkbox label {
+  color: #555;
+}
+
+.terms-checkbox a {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+/* Icono ver contraseña */
+.toggle-password {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--primary);
+}

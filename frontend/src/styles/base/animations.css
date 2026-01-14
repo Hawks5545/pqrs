@@ -1,0 +1,12 @@
+/* Gradiente animado RGB */
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Brillo pulsante para efectos hover */
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 10px rgba(0, 123, 255, 0.3); }
+  50% { box-shadow: 0 0 20px rgba(255, 111, 0, 0.5); }
+}
